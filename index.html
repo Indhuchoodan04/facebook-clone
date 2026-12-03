@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Facebook Clone – Dark Mode</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply saved theme before first paint (prevents a light-mode flash)
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="logo" href="#" aria-label="Home">f</a>
+      <input class="search" type="search" placeholder="Search Facebook" aria-label="Search">
+    </div>
+    <nav class="center" aria-label="Primary">
+      <a class="tab active" href="#" aria-label="Home">🏠</a>
+      <a class="tab" href="#" aria-label="Watch">▶️</a>
+      <a class="tab" href="#" aria-label="Marketplace">🏪</a>
+      <a class="tab" href="#" aria-label="Groups">👥</a>
+    </nav>
+    <div class="right">
+      <button id="theme-toggle" class="round" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+      <button class="round" aria-label="Messenger">💬</button>
+      <button class="round" aria-label="Notifications">🔔</button>
+      <div class="avatar" style="--c:#1877f2" title="You">Y</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="side-left" aria-label="Shortcuts">
+      <a href="#"><span class="avatar sm" style="--c:#1877f2">Y</span> Your Name</a>
+      <a href="#"><span class="ico">👫</span> Friends</a>
+      <a href="#"><span class="ico">🕒</span> Memories</a>
+      <a href="#"><span class="ico">🔖</span> Saved</a>
+      <a href="#"><span class="ico">👥</span> Groups</a>
+      <a href="#"><span class="ico">📅</span> Events</a>
+      <a href="#"><span class="ico">🎮</span> Gaming</a>
+    </nav>
+
+    <main class="feed">
+      <section class="stories" aria-label="Stories" id="stories"></section>
+
+      <section class="card composer">
+        <div class="row">
+          <div class="avatar" style="--c:#1877f2">Y</div>
+          <input id="composer-input" type="text" placeholder="What's on your mind, Your Name?" aria-label="Create post">
+        </div>
+        <div class="row actions-row">
+          <button class="ghost">🎥 Live video</button>
+          <button class="ghost">🖼️ Photo/video</button>
+          <button class="ghost">😊 Feeling</button>
+        </div>
+      </section>
+
+      <div id="posts"></div>
+    </main>
+
+    <aside class="side-right">
+      <h4>Sponsored</h4>
+      <div class="ad"><div class="thumb" style="background:linear-gradient(135deg,#f6d365,#fda085)"></div><div><b>Learn Web Dev</b><small>codecamp.example</small></div></div>
+      <div class="ad"><div class="thumb" style="background:linear-gradient(135deg,#84fab0,#8fd3f4)"></div><div><b>Cloud Hosting</b><small>hostly.example</small></div></div>
+      <hr>
+      <h4>Birthdays</h4>
+      <p class="birthday">🎁 <b>Anjali Menon</b> and 2 others have birthdays today.</p>
+      <hr>
+      <h4>Contacts</h4>
+      <ul id="contacts"></ul>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
